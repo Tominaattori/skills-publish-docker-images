@@ -20,6 +20,29 @@ In this exercise, you will:
 1. Implement dynamic tagging for automated versioning based on Git context
 1. Practice a complete development lifecycle by creating features, pull requests, and releases with proper container versioning
 
+## Develop and publish
+
+Open the repository in a dev container or Codespace to use Docker and `actionlint`. To run the game locally:
+
+```sh
+docker build -t stackoverflown:local .
+docker run --rm -p 8080:80 stackoverflown:local
+```
+
+Open `http://localhost:8080`. The included `.github/workflows/docker-publish.yml` is a completed example; the exercise lessons walk through building it in stages.
+
+The workflow builds Linux AMD64 and ARM64 images at `ghcr.io/<owner>/<repository>/stackoverflown` (the image name is lowercase). It uses the built-in `GITHUB_TOKEN` with package write permission; ensure GitHub Actions can write packages and that the package is linked to this repository.
+
+| Event | Image tags |
+| --- | --- |
+| Push to `main` | `main` |
+| Pull request to `main` | `pr-<number>` |
+| Push a stable semantic version tag, e.g. `v1.2.3` | `v1.2.3`, `latest` |
+| Push a prerelease tag, e.g. `v1.2.3-rc.1` | `v1.2.3-rc.1` |
+| Manual run | Selected branch or semantic version tag |
+
+Pull requests from the same repository publish their PR image; forked pull requests build without logging in or publishing. To practice the lifecycle, create a feature branch and pull request, check its build, merge it into `main`, and publish a GitHub release with a new `v`-prefixed semantic version tag. Check the Actions run and the repository's Packages page after each publishing event. Package visibility and access may need to be configured separately.
+
 ### How to start this exercise
 
 Simply copy the exercise to your account, then give your favorite Octocat (Mona) **about 20 seconds** to prepare the first lesson, then **refresh the page**.
